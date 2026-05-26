@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clasificacion y Seriacion | Juegos educativos</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+    <section id="homeScreen" class="screen home-screen is-active" aria-labelledby="homeTitle">
+      <div class="floating-scene" aria-hidden="true">
+        <span class="float-card toy-a">▲</span>
+        <span class="float-card toy-b">■</span>
+        <span class="float-card toy-c">●</span>
+        <span class="float-card toy-d">123</span>
+        <span class="float-card toy-e">ABC</span>
+      </div>
+      <div class="home-content">
+        <p class="eyebrow">Universidad Nacional del Centro del Peru</p>
+        <h1 id="homeTitle">¡Bienvenido pequeño explorador!</h1>
+        <p class="home-copy">Aprende a clasificar, comparar, ordenar y descubrir patrones jugando.</p>
+        <button id="startButton" class="primary-action" type="button">
+          <span aria-hidden="true">▶</span>
+          Jugar
+        </button>
+      </div>
+    </section>
+
+    <main id="appScreen" class="screen app-shell" aria-live="polite">
+      <header class="topbar">
+        <button id="menuButton" class="icon-button" type="button" title="Menu principal" aria-label="Menu principal">
+          <span aria-hidden="true">⌂</span>
+        </button>
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">★</span>
+          <div>
+            <p>Clasificacion y Seriacion</p>
+            <small>Educacion inicial 4 a 6 años</small>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="musicToggle" class="icon-button" type="button" title="Musica" aria-label="Activar o desactivar musica">
+            <span aria-hidden="true">♫</span>
+          </button>
+          <button id="voiceToggle" class="icon-button is-on" type="button" title="Narrador" aria-label="Activar o desactivar narrador">
+            <span aria-hidden="true">☻</span>
+          </button>
+          <button id="creditsButton" class="secondary-action" type="button">Creditos</button>
+        </div>
+      </header>
+
+      <section id="menuView" class="view menu-view">
+        <div class="dashboard-grid">
+          <article class="panel avatar-panel">
+            <div class="panel-heading">
+              <h2>Explorador</h2>
+              <span id="currentAvatar" class="avatar-preview" aria-hidden="true">🧑</span>
+            </div>
+            <div id="avatarChoices" class="avatar-row" aria-label="Seleccion de avatar"></div>
+          </article>
+
+          <article class="panel level-panel">
+            <div class="panel-heading">
+              <h2>Nivel</h2>
+              <span id="adaptiveBadge" class="soft-badge">Recomendado: Facil</span>
+            </div>
+            <div id="levelSelector" class="segmented" role="group" aria-label="Nivel de dificultad"></div>
+          </article>
+
+          <article class="panel progress-panel">
+            <div class="panel-heading">
+              <h2>Progreso</h2>
+              <span id="totalStars" class="star-count">0 ⭐</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <span id="progressBar"></span>
+            </div>
+            <div class="progress-actions">
+              <button id="surpriseButton" class="secondary-action" type="button">Reto sorpresa</button>
+              <button id="teacherUnlockButton" class="secondary-action quiet" type="button">Presentacion</button>
+            </div>
+          </article>
+        </div>
+
+        <section class="learning-path" aria-labelledby="pathTitle">
+          <div>
+            <p class="eyebrow">Ruta pedagogica basada en Piaget</p>
+            <h2 id="pathTitle">Observar, comparar, relacionar, clasificar y ordenar</h2>
+          </div>
+          <ol>
+            <li>Observacion</li>
+            <li>Comparacion</li>
+            <li>Relacion</li>
+            <li>Clasificacion</li>
+            <li>Orden logico</li>
+          </ol>
+        </section>
+
+        <section class="games-section" aria-labelledby="gamesTitle">
+          <div class="section-title-row">
+            <h2 id="gamesTitle">Elige un juego</h2>
+            <button id="resetButton" class="text-button" type="button">Reiniciar avance</button>
+          </div>
+          <div id="gamesGrid" class="games-grid"></div>
+        </section>
+      </section>
+
+      <section id="gameView" class="view game-view" hidden>
+        <div class="game-topline">
+          <button id="backToMenuButton" class="secondary-action" type="button">Menu</button>
+          <div class="game-title">
+            <span id="gameIcon" aria-hidden="true">🎮</span>
+            <div>
+              <h2 id="gameTitle">Juego</h2>
+              <p id="gameInstruction">Arrastra o toca para jugar.</p>
+            </div>
+          </div>
+          <div class="round-status" aria-label="Estado de la ronda">
+            <span id="roundScore">0/0</span>
+            <span id="roundStars">☆☆☆</span>
+          </div>
+        </div>
+
+        <div id="gameArea" class="game-area"></div>
+
+        <div class="game-footer">
+          <button id="newRoundButton" class="secondary-action" type="button">Nuevo reto</button>
+          <button id="hintButton" class="secondary-action" type="button">Pista</button>
+        </div>
+      </section>
+
+      <section id="creditsView" class="view credits-view" hidden>
+        <div class="credits-card">
+          <p class="eyebrow">Pantalla final</p>
+          <h2>Creditos</h2>
+          <p>Este proyecto educativo fue desarrollado por estudiantes de la</p>
+          <p class="university">Universidad Nacional del Centro del Peru</p>
+          <ul class="credits-list">
+            <li>Chanca Vilchez Isabel</li>
+            <li>Herrera Machuca Rosmery</li>
+            <li>Quispe Maximiliano Angela</li>
+          </ul>
+          <h3>Agradecimientos</h3>
+          <p>A nuestros docentes por su guia y apoyo constante, y a todos los niños que inspiran el aprendizaje a traves del juego.</p>
+          <button id="creditsBackButton" class="primary-action" type="button">Volver al menu</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="feedbackToast" class="feedback-toast" role="status" aria-live="assertive"></div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
